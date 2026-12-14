@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>montex — Сайты на чистом HTML & CSS от $1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ (DARK MONOCHROME + LIQUID GLASS)
+       ===================================================================== */
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121216;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.24);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-green: #10b981;
+      --accent-green-soft: rgba(16, 185, 129, 0.14);
+      --accent-tron: #ef4444;
+      --accent-tron-soft: rgba(239, 68, 68, 0.12);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.055) 0%, transparent 42%),
+        radial-gradient(circle at 84% 22%, rgba(255, 255, 255, 0.035) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.045) 0%, transparent 50%);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       LIQUID GLASS ПОВЕРХНОСТИ
+       ===================================================================== */
+    .liquid-glass {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(18, 18, 22, 0.86) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* =====================================================================
+       ШАПКА (HEADER)
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #09090b;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-green);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    .nav-tg {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-tg:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-hover);
+    }
+
+    /* =====================================================================
+       HERO СЕКЦИЯ
+       ===================================================================== */
+    main {
+      padding: 40px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 52px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero-title .price-highlight {
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #09090b;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       ОСНОВНАЯ СЕТКА (УСЛУГИ + ОФОРМЛЕНИЕ И TRON-ОПЛАТА)
+       ===================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel-box {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .section-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       КАРТОЧКИ УСЛУГ (СТРОГО HTML & CSS)
+       ===================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-hover);
+      background: #17171c;
+      transform: translateY(-2px);
+    }
+
+    .service-card.selected {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, #141419 100%);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .service-price {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+
+    .service-card.selected .service-price {
+      background: #ffffff;
+      color: #09090b;
+    }
+
+    .service-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .service-card.selected .service-check {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #09090b;
+    }
+
+    .service-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .service-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       ПОЛЯ ТЗ И КОНТАКТА
+       ===================================================================== */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 9, 11, 0.75);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    /* =====================================================================
+       ПРАВАЯ КОЛОНКА: ЧЕКАУТ И TRON КОШЕЛЕК
+       ===================================================================== */
+    .checkout-panel {
+      position: sticky;
+      top: 90px;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .checkout-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .recipient-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .recipient-note strong {
+      font-family: var(--font-mono);
+      color: #ffffff;
+    }
+
+    .total-box {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .total-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .total-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent-green);
+      white-space: nowrap;
+    }
+
+    .total-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .field-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Список выбранных услуг */
+    .summary-list {
+      list-style: none;
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .summary-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-primary);
+    }
+
+    .summary-list li span:last-child {
+      color: var(--accent-green);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Блок адреса TRON кошелька и QR */
+    .wallet-card {
+      background: rgba(9, 9, 11, 0.76);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wallet-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .tron-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .tron-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-tron);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+    }
+
+    .wallet-net-badge {
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--accent-tron-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-size: 11px;
+      font-weight: 600;
+      color: #fca5a5;
+    }
+
+    .qr-frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .qr-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .address-display {
+      padding: 12px;
+      border-radius: 11px;
+      background: #09090b;
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #e4e4e7;
+      word-break: break-all;
+      user-select: all;
+      line-height: 1.45;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--border-hover);
+    }
+
+    .btn-copy.copied {
+      background: var(--accent-green-soft);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    /* Кнопка отправки чека в Telegram */
+    .btn-telegram {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #09090b;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-telegram:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       ПОДВАЛ (FOOTER)
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-inner a:hover {
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       АДАПТИВ ПОД ПЛАНШЕТЫ И ТЕЛЕФОНЫ
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .checkout-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .status-badge,
+      .nav-link {
+        display: none;
+      }
+      .hero-card {
+        padding: 36px 20px;
+      }
+      .panel-box,
+      .checkout-panel {
+        padding: 20px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       ШАПКА САЙТА
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <span id="headerBrandName" class="brand-name">montex</span>
+        <span class="status-badge">
+          <span class="status-dot"></span>
+          <span>HTML + CSS • Сайты от $1</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#payment" class="nav-link">Оплата TRON</a>
+        <a id="headerTgLink" href="https://t.me/mont_ex123" target="_blank" rel="noopener noreferrer" class="nav-tg">
+          @mont_ex123 ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       ОСНОВНОЙ КОНТЕНТ
+       ===================================================================== -->
+  <main class="container">
+
+    <!-- HERO СЕКЦИЯ -->
+    <section class="liquid-glass hero-card">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span>100% чистый код • Строго HTML5 &amp; CSS3</span>
+        </div>
+
+        <h1 class="hero-title">
+          Сайты на чистом HTML &amp; CSS от <span class="price-highlight">$1</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Быстрые, легкие и адаптивные однофайловые сайты (<code class="inline-code">index.html</code>) от вайбкодера <strong id="heroNick" style="color: #fff; font-family: var(--font-mono);">montex</strong>. Мгновенная загрузка, чистая верстка без тяжелых фреймворков и передача готового файла сразу после оплаты.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#services" class="btn-primary">Выбрать услугу от $1 ↓</a>
+          <span class="hero-meta">Оплата в TRON (USDT TRC-20 / TRX)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАБОЧАЯ ОБЛАСТЬ: ВЫБОР УСЛУГ + TRON-ЧЕКАУТ -->
+    <section id="services" class="workspace-grid">
+
+      <!-- ЛЕВАЯ КОЛОНКА -->
+      <div class="left-column">
+
+        <!-- Блок выбора HTML/CSS услуг -->
+        <div class="liquid-glass panel-box">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Шаг 01</span>
+              <h2 class="section-title">Услуги (только HTML &amp; CSS)</h2>
+            </div>
+            <span class="section-hint">Можно выбрать несколько</span>
+          </div>
+
+          <div id="servicesGrid" class="services-grid">
+            <!-- Карточки рендерятся из JS -->
+          </div>
+        </div>
+
+        <!-- Блок пожеланий и контакта -->
+        <div class="liquid-glass panel-box">
+          <div class="section-header">
+            <div>
+              <span class="section-tag">Шаг 02</span>
+              <h2 class="section-title">Детали заказа</h2>
+            </div>
+            <span class="section-hint">Необязательно</span>
+          </div>
+
+          <div class="form-group">
+            <label for="clientContact" class="form-label">Твой Telegram для получения готового файла</label>
+            <input id="clientContact" type="text" class="form-input" placeholder="@username" />
+          </div>
+
+          <div class="form-group">
+            <label for="clientNote" class="form-label">Пожелания по дизайну или структуре HTML/CSS</label>
+            <textarea id="clientNote" class="form-textarea" placeholder="Например: Нужен темный лендинг-визитка в стиле Liquid Glass с 3 блоками и кнопкой перехода в Telegram..."></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: ОПЛАТА ТОЛЬКО В СЕТИ TRON -->
+      <aside id="payment" class="liquid-glass checkout-panel">
+        <div class="checkout-header">
+          <div>
+            <span class="section-tag">Шаг 03</span>
+            <h2 class="section-title">Оплата в TRON</h2>
+            <p class="recipient-note">Получатель: <strong id="checkoutRecipient">montex</strong></p>
+          </div>
+          <div class="total-box">
+            <span class="total-label">К ОПЛАТЕ</span>
+            <span id="totalPrice" class="total-value">$1</span>
+            <span id="totalUsdt" class="total-sub">≈ 1 USDT</span>
+          </div>
+        </div>
+
+        <!-- Выбранные позиции -->
+        <div>
+          <span class="field-caption">Выбранные HTML/CSS услуги:</span>
+          <ul id="summaryList" class="summary-list">
+            <!-- Заполняется автоматически -->
+          </ul>
+        </div>
+
+        <!-- Карточка TRON кошелька (единственная сеть) -->
+        <div class="wallet-card">
+          <div class="wallet-meta">
+            <span class="tron-title">
+              <span class="tron-dot"></span>
+              <span>TRON (USDT / TRX)</span>
+            </span>
+            <span class="wallet-net-badge">Сеть TRC-20</span>
+          </div>
+
+          <div class="qr-frame">
+            <div id="qrBox" class="qr-box">
+              <!-- Локальный SVG QR -->
+            </div>
+            <span class="qr-caption">Перевод строго в сети TRON (TRC-20 / TRX)</span>
+          </div>
+
+          <div>
+            <span class="field-caption" style="margin-bottom: 6px;">Адрес TRON кошелька:</span>
+            <div id="walletAddress" class="address-display">
+              TRSigMv2cNVUnRWxGgivF5BwjshFrPD6Wm
+            </div>
+          </div>
+
+          <button type="button" id="copyAddressBtn" class="btn-copy">
+            <span id="copyBtnLabel">Копировать TRON адрес</span>
+          </button>
+        </div>
+
+        <!-- Отправка чека в Telegram -->
+        <button type="button" id="sendTelegramBtn" class="btn-telegram">
+          <span id="sendBtnLabel">Я оплатил — отправить в Telegram (@mont_ex123) ↗</span>
+        </button>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       ПОДВАЛ (FOOTER)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footerCopy">© 2026 montex — Чистый HTML &amp; CSS Vibecoding</span>
+      <span>Telegram: <a id="footerTgLink" href="https://t.me/mont_ex123" target="_blank" rel="noopener noreferrer">@mont_ex123</a></span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       СКРИПТ: КОНФИГ TRON-КОШЕЛЬКА И ЛОГИКА ФОРМЫ ЗАКАЗА
+       ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * КОНФИГУРАЦИЯ ВЛАДЕЛЬЦА (montex)
+     * Вставь сюда свой адрес кошелька в сети TRON (начинается с буквы T).
+     * =====================================================================
+     */
+    const CONFIG = {
+      nickname: "montex",
+      telegram: "mont_ex123",
+      tronWallet: "TRSigMv2cNVUnRWxGgivF5BwjshFrPD6Wm"
+    };
+
+    /**
+     * КАТАЛОГ УСЛУГ ПО ВЕРСТКЕ НА ЧИСТОМ HTML & CSS
+     */
+    const SERVICES = [
+      {
+        id: "landing-1",
+        title: "Лендинг / Визитка (HTML + CSS)",
+        price: 1,
+        desc: "Hero-оффер, чистая семантическая верстка, адаптив под смартфон и готовый однофайловый index.html.",
+        selected: true
+      },
+      {
+        id: "multiblock-3",
+        title: "Многосекционный сайт (HTML + CSS)",
+        price: 3,
+        desc: "Несколько блоков, карточки тарифов, портфолио или FAQ на чистом CSS без лишнего кода.",
+        selected: false
+      },
+      {
+        id: "glass-5",
+        title: "Liquid Glass / UI-блоки",
+        price: 5,
+        desc: "Премиальный стеклянный стиль, плавные CSS-анимации, кастомные кнопки и карточки.",
+        selected: false
+      },
+      {
+        id: "fix-1",
+        title: "Правки / Адаптив под телефон",
+        price: 1,
+        desc: "Исправление кривой верстки, отступов и адаптация твоего HTML/CSS под мобильные экраны.",
+        selected: false
+      }
+    ];
+
+    // Множество выбранных услуг
+    const selectedIds = new Set(SERVICES.filter(s => s.selected).map(s => s.id));
+
+    /**
+     * Генератор компактного локального SVG QR-кода (без внешних запросов)
+     */
+    function createVisualQR(seedText) {
+      const size = 21;
+      const cell = 6;
+      const pad = 10;
+      const total = size * cell + pad * 2;
+      const grid = Array.from({ length: size }, () => Array(size).fill(0));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function finder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            reserved[rr][cc] = true;
+            const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[rr][cc] = inOuter && (border || center) ? 1 : 0;
+          }
+        }
+      }
+
+      finder(0, 0);
+      finder(0, size - 7);
+      finder(size - 7, 0);
+
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      let idx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (reserved[r][c]) continue;
+          const ch = seedText.charCodeAt(idx % Math.max(1, seedText.length)) || 42;
+          const val = ((hash >>> (idx % 24)) ^ (ch * (idx + 5)) ^ (r * 11 + c * 7));
+          grid[r][c] = Math.abs(val) % 2;
+          idx++;
+        }
+      }
+
+      let rects = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === 1) {
+            rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" rx="1.2" fill="#09090b"/>`;
+          }
+        }
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="136" height="136" viewBox="0 0 ${total} ${total}" aria-label="QR код TRON кошелька">
+        <rect width="${total}" height="${total}" rx="10" fill="#ffffff"/>
+        ${rects}
+      </svg>`;
+    }
+
+    /**
+     * Отрисовка карточек услуг
+     */
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = "";
+
+      SERVICES.forEach(service => {
+        const isActive = selectedIds.has(service.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `service-card${isActive ? " selected" : ""}`;
+        btn.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="service-top">
+              <span class="service-price">$${service.price}</span>
+              <span class="service-check">✓</span>
+            </div>
+            <h3 class="service-title">${service.title}</h3>
+            <p class="service-desc">${service.desc}</p>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          if (selectedIds.has(service.id)) {
+            if (selectedIds.size === 1) return;
+            selectedIds.delete(service.id);
+          } else {
+            selectedIds.add(service.id);
+          }
+          renderServices();
+          renderSummary();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    /**
+     * Получение выбранных услуг и подсчет итоговой суммы
+     */
+    function getSelectedList() {
+      return SERVICES.filter(s => selectedIds.has(s.id));
+    }
+
+    function getTotalUSD() {
+      return getSelectedList().reduce((sum, item) => sum + item.price, 0);
+    }
+
+    function renderSummary() {
+      const list = getSelectedList();
+      const total = getTotalUSD();
+
+      document.getElementById("totalPrice").textContent = `$${total}`;
+      document.getElementById("totalUsdt").textContent = `${total} USDT (TRC-20)`;
+      document.getElementById("summaryList").innerHTML = list
+        .map(item => `<li><span>${item.title}</span><span>$${item.price}</span></li>`)
+        .join("");
+    }
+
+    /**
+     * Надежное копирование адреса в буфер обмена
+     */
+    function copyText(text, onDone) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        onDone();
+      } catch (err) {}
+      document.body.removeChild(area);
+    }
+
+    /**
+     * Инициализация страницы при загрузке DOM
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      const nick = CONFIG.nickname;
+      const tg = CONFIG.telegram.replace(/^@/, "");
+      const tgHref = `https://t.me/${tg}`;
+      const tronAddress = CONFIG.tronWallet;
+
+      // Подстановка данных владельца из CONFIG
+      document.title = `${nick} — Сайты на чистом HTML & CSS от $1`;
+      document.getElementById("headerBrandName").textContent = nick;
+      document.getElementById("heroNick").textContent = nick;
+      document.getElementById("checkoutRecipient").textContent = nick;
+      document.getElementById("footerCopy").textContent = `© 2026 ${nick} — Чистый HTML & CSS Vibecoding`;
+      document.getElementById("sendBtnLabel").textContent = `Я оплатил — отправить в Telegram (@${tg}) ↗`;
+
+      const headerTg = document.getElementById("headerTgLink");
+      headerTg.href = tgHref;
+      headerTg.textContent = `@${tg} ↗`;
+
+      const footerTg = document.getElementById("footerTgLink");
+      footerTg.href = tgHref;
+      footerTg.textContent = `@${tg}`;
+
+      // Отображение единственного TRON-кошелька и QR-кода
+      document.getElementById("walletAddress").textContent = tronAddress;
+      document.getElementById("qrBox").innerHTML = createVisualQR(tronAddress);
+
+      // Кнопка копирования TRON адреса
+      document.getElementById("copyAddressBtn").addEventListener("click", () => {
+        copyText(tronAddress, () => {
+          const btn = document.getElementById("copyAddressBtn");
+          btn.classList.add("copied");
+          document.getElementById("copyBtnLabel").textContent = "Скопировано!";
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            document.getElementById("copyBtnLabel").textContent = "Копировать TRON адрес";
+          }, 2200);
+        });
+      });
+
+      // Кнопка отправки чека и состава заказа в Telegram (@montex)
+      document.getElementById("sendTelegramBtn").addEventListener("click", () => {
+        const services = getSelectedList().map(s => `• ${s.title} — $${s.price}`).join("\n");
+        const total = getTotalUSD();
+        const contact = document.getElementById("clientContact").value.trim();
+        const note = document.getElementById("clientNote").value.trim();
+
+        const lines = [
+          `Привет, ${nick}! Оплатил заказ на верстку (HTML & CSS):`,
+          ``,
+          services,
+          ``,
+          `Итого: $${total} (${total} USDT)`,
+          `Сеть оплаты: TRON (USDT TRC-20 / TRX)`
+        ];
+
+        if (contact) lines.push(`Мой Telegram: ${contact}`);
+        if (note) lines.push(`Пожелания по заказу: ${note}`);
+
+        const url = `https://t.me/${tg}?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      renderServices();
+      renderSummary();
+    });
+  </script>
+</body>
+</html>
